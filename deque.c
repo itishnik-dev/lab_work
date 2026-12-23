@@ -114,20 +114,29 @@ void push_head(deque *deque, deque_node *obj)
 
 void print_deque(deque *deque)
 {
-    if (deque == NULL)
-    {
-        puts("Дек пуст");
-        return;
-    }
-    if (deque->len == 0)
+    if (deque == NULL || deque->len == 0)
     {
         puts("Дек пуст");
         return;
     }
     for (int i = 0; i < deque->len; i++)
     {
-        deque_node *temp_deque = pop_tail(deque);
+        deque_node *temp_deque = pop_head(deque);
         printf("%d ", temp_deque->value);
-        push_head(deque, temp_deque);
+        push_tail(deque, temp_deque);
+        
+    }
+    puts("");
+}
+
+void free_deque(deque *deque)
+{
+    if (deque == NULL)
+    {
+        return;
+    }
+    while (deque->head != NULL)
+    {
+        free(pop_head(deque));
     }
 }
