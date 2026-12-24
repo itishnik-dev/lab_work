@@ -1,25 +1,32 @@
-#include "deque.h"
-#include <ctype.h>
-#include <limits.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include "sort.h"
+#include <string.h>
+#include "deque.h"
+#include "input.h"
 
-
-int main(void)
+int main(int argc, char *argv[])
 {
-    deque my_deque = {.len = 0, .head = NULL, .tail = NULL};
-    int values[] = {5, -2, 3, 3, 1};
-
-    for (int i = 0; i < 5; i++)
+    if (argc == 3 && strcmp(argv[1], "--file") == 0)
     {
-        push_tail(&my_deque, create_node(values[i]));
+        deque source = {0};
+        deque sorted = {0};
+
+        if (read_file(argv[2], &source, &sorted))
+        {
+            printf("Исходный ряд: ");
+            print_deque(&source);
+            printf("Отсортированный ряд: ");
+            print_deque(&sorted);
+        }
+        else
+        {
+            printf("Не удалось прочитать файл %s\n", argv[2]);
+        }
+
+        free_deque(&source);
+        free_deque(&sorted);
+        return 0;
     }
 
-    print_deque(&my_deque);   // 5 -2 3 3 1
-    heap_sort(&my_deque);
-    print_deque(&my_deque);   // -2 1 3 3 5
-
-    free_deque(&my_deque);
+    printf("Использование: %s --file имя_файла\n", argv[0]);
     return 0;
 }
