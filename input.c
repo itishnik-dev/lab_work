@@ -3,6 +3,7 @@
 #include <limits.h>
 #include <stdlib.h>
 #include "input.h"
+#include "sort.h"
 
 int parse_line(char *line, deque *deque)
 {
@@ -80,4 +81,20 @@ int read_file(char *name, deque *source, deque *sorted)
 
     fclose(file);
     return ok;
+}
+
+
+int sort_and_save(char *name, deque *deque)
+{
+    FILE *file = fopen(name, "w");
+    if (file == NULL)
+    {
+        return 0;
+    }
+
+    write_deque(file, deque);    // исходный ряд
+    bubble_sort(deque);
+    write_deque(file, deque);    // отсортированный
+
+    return fclose(file) == 0;
 }

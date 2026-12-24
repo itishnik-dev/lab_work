@@ -27,6 +27,34 @@ int main(int argc, char *argv[])
         return 0;
     }
 
-    printf("Использование: %s --file имя_файла\n", argv[0]);
+    if (argc > 1)
+    {
+        printf("Использование: %s --file имя_файла\n", argv[0]);
+        return 1;
+    }
+
+    char line[4096];
+    printf("Введите числа через пробел: ");
+    if (fgets(line, sizeof(line), stdin) == NULL)
+    {
+        return 0;
+    }
+
+    deque d = {0};
+    if (!parse_line(line, &d))
+    {
+        printf("Ошибка ввода\n");
+    }
+    else if (!sort_and_save("data.txt", &d))
+    {
+        printf("Не удалось записать файл\n");
+    }
+    else
+    {
+        printf("Отсортированный ряд: ");
+        print_deque(&d);
+    }
+
+    free_deque(&d);
     return 0;
 }
