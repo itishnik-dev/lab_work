@@ -17,7 +17,7 @@ int main(void)
     }
 
     print_deque(&my_deque);   // 5 -2 3 3 1
-    bubble_sort(&my_deque);
+    heap_sort(&my_deque);
     print_deque(&my_deque);   // -2 1 3 3 5
 
     free_deque(&my_deque);

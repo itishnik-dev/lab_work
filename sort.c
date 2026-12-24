@@ -1,8 +1,6 @@
 #include "deque.h"
-#include <ctype.h>
-#include <limits.h>
-#include <stdio.h>
-#include <stdlib.h>
+#include "sort.h"
+#include <stddef.h>
 
 
 void bubble_sort(deque *deque)
@@ -40,5 +38,102 @@ void bubble_sort(deque *deque)
         {
             push_tail(deque, pop_head(deque));
         }
+    }
+}
+
+
+void rotate(deque *deque, int steps) {
+    if (deque == NULL || deque->len == 0) 
+    {
+        return;
+    }
+
+    while (steps > 0) {   // голова -> хвост
+        push_tail(deque, pop_head(deque));
+        steps--;
+    }
+
+    while (steps < 0) {   // хвост -> голова
+        push_head(deque, pop_tail(deque));
+        steps++;
+    }
+}
+
+
+deque_node * get_node(deque *deque, int index)
+{
+    if (deque== NULL || index < 0 || index > deque->len-1)
+    {
+        return NULL;
+    }
+    rotate(deque, index);
+    deque_node *temp_node = pop_head(deque);
+    push_head(deque, temp_node);
+    rotate(deque, -index);
+    return temp_node;
+}
+
+void swap_nodes(deque *deque, int i, int j)
+{
+    if (deque == NULL || i < 0 || i >= j || j >= deque->len)
+    {
+    return;
+    }
+    rotate(deque, i);
+    deque_node *first = pop_head(deque);
+    rotate(deque, j - i - 1);
+    deque_node *second = pop_head(deque);
+    push_head(deque, first);
+    rotate(deque, -(j - i - 1));
+    push_head(deque, second);
+    rotate(deque, -i);
+}
+void sift_down(deque * deque, int i , int heap_size) 
+{
+    while (1)
+    {
+        int largest = i;
+        int left = 2 * i + 1;
+        int right = 2 * i + 2;
+        if (left < heap_size && 
+            get_node(deque, left)->value > get_node(deque, largest)->value)
+            {
+                largest = left;
+            }
+        if (right < heap_size && 
+            get_node(deque, right)->value > get_node(deque, largest)->value)
+            {
+                largest = right;
+            }
+
+            if (largest == i)
+            {
+                break;
+            }
+            swap_nodes(deque, i, largest);
+            i = largest;
+    }
+
+}
+
+void heap_sort(deque *deque)
+{
+    if (deque == NULL || deque->len < 2)
+    {
+        return;                          // сортировать нечего
+    }
+    int n = deque->len;
+
+    // Этап 1: строим кучу, максимум попадает в голову
+    for (int i = n / 2 - 1; i >= 0; i--)
+    {
+        sift_down(deque, i, n);
+    }
+
+    // Этап 2: переносим максимумы в конец
+    for (int end = n - 1; end > 0; end--)
+    {
+        swap_nodes(deque, 0, end);       // максимум встаёт на позицию end
+        sift_down(deque, 0, end);        // новый максимум поднимается в голову
     }
 }
