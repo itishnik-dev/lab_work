@@ -116,24 +116,31 @@ void sift_down(deque * deque, int i , int heap_size)
 
 }
 
-void heap_sort(deque *deque)
+void heap_sort(deque *deq)
 {
-    if (deque == NULL || deque->len < 2)
+    int k = 0;
+    deque *dop;
+    while (deq->head != NULL)
+    {
+        push_head(dop, pop_head(deq));
+        k++;
+    }
+    if (deq == NULL || k < 2)
     {
         return;                          // сортировать нечего
     }
-    int n = deque->len;
+    
 
     // Этап 1: строим кучу, максимум попадает в голову
-    for (int i = n / 2 - 1; i >= 0; i--)
+    for (int i = k / 2 - 1; i >= 0; i--)
     {
-        sift_down(deque, i, n);
+        sift_down(deq, i, k);
     }
 
     // Этап 2: переносим максимумы в конец
-    for (int end = n - 1; end > 0; end--)
+    for (int end = k - 1; end > 0; end--)
     {
-        swap_nodes(deque, 0, end);       // максимум встаёт на позицию end
-        sift_down(deque, 0, end);        // новый максимум поднимается в голову
+        swap_nodes(deq, 0, end);       // максимум встаёт на позицию end
+        sift_down(deq, 0, end);        // новый максимум поднимается в голову
     }
 }
